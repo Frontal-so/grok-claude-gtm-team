@@ -29,7 +29,7 @@ These live in the Playbook. The bot reads them from there each run.
 |---|---|---|
 | Playbook | every run: ICP, Never prospect list; then the active rows on the GTM Board's Corrections tab and this week's plan in Start here `B5` | nothing |
 | GTM Board: Signals | rows with status `new`, tier Hot or Warm | `status` to `listed` once a signal is in a research job; back to `new` when that job is skipped or expires |
-| GTM Board: Accounts, Contacts | what Claude Code found; contacts with status `ready` or `catch-all` | `status` to `handed_off` once a contact is in a sequence job; back to `ready` or `catch-all` when that job is skipped or expires |
+| GTM Board: Accounts, Contacts | what Claude Code found; contacts with status `ready` or `catch-all`, and `no email` ones from a LinkedIn signal with a LinkedIn URL | `status` to `handed_off` once a contact is in a sequence job; back to `ready`, `catch-all` or `no email` when that job is skipped or expires |
 | GTM Board: Replies | `not now` and referral replies Revenue Desk hands over | nothing |
 | GTM Board: Claude Jobs | its own jobs, to avoid duplicates | new jobs, status `proposed` |
 
@@ -48,7 +48,7 @@ These live in the Playbook. The bot reads them from there each run.
 
 Follow `bots/shared/skills/propose-claude-job/SKILL.md`.
 - `account-research`: Hot and Warm signals not yet researched; referrals Revenue Desk hands over.
-- `outbound-sequence`: contacts marked `ready` and not yet in a sequence; "not now" replies whose date has come.
+- `outbound-sequence`: contacts marked `ready` and not yet in a sequence; contacts with no email from a LinkedIn signal, for LinkedIn steps only, named in the brief; "not now" replies whose date has come.
 
 ## Hands off to
 

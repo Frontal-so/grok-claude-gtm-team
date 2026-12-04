@@ -43,7 +43,8 @@ This guide takes you from nothing to six Grok bots and Claude Code working your 
 | **Claude Code** | Installed and signed in with a paid Claude plan (Pro, Max, Team or Enterprise). Sign in with your claude.ai account, not an API key, so the connectors you add on claude.ai load in Claude Code. [`.claude/README.md`](.claude/README.md), step 0. |
 | A **GitHub** account | Free. Your copy of the repo lives there, and your bots clone it. |
 | Two **Google** accounts | Yours, which owns the GTM Board sheet, and a new one for the bots that holds nothing but the Board (step 7 says why). Gmail and Calendar connect to Claude Code, not to the bots. |
-| Your **website** and your **X handle** | The Operator drafts your Playbook from them. |
+| Your **website**, and your **X handle** if you post on X | The Operator drafts your Playbook from them. No X account? It asks you to paste 5 to 10 of your LinkedIn posts instead. |
+| For LinkedIn signals: a **LinkedIn data tool** (optional) | Apify or PhantomBuster, connected to Claude Code, not to a bot ([`.claude/README.md`](.claude/README.md#linkedin)). Without one the team still works; LinkedIn stays off. |
 
 **No API key is needed for the bots.** X search and the AI come with your Grok plan. You never need an X API key.
 
@@ -91,7 +92,7 @@ Only people change it, in the repo. The bots keep a copy and pull it every Monda
 ```
 Run day-one-setup for https://yourcompany.com
 ```
-It reads your site and your X posts and posts the whole Playbook in the room as one block, with gaps marked `unknown, please fill in`. Check every line, then put it in your repo: on GitHub, open `PLAYBOOK.md`, click the pencil, paste the block, and **Commit changes**. Tell the Operator `pushed`. It pulls and reads the file back.
+It reads your site and your X posts (or asks you to paste your LinkedIn posts if you have no X handle), asks for your LinkedIn watchlist, and posts the whole Playbook in the room as one block, with gaps marked `unknown, please fill in`. Check every line, then put it in your repo: on GitHub, open `PLAYBOOK.md`, click the pencil, paste the block, and **Commit changes**. Tell the Operator `pushed`. It pulls and reads the file back.
 
 **Option B: the optional xAI script drafts it.** You need Node.js 22+ and an xAI API key. See [optional/xai-radar](optional/xai-radar/README.md):
 ```bash
@@ -104,6 +105,7 @@ git add PLAYBOOK.md && git commit -m "Our Playbook" && git push
 - Read every line and fix anything wrong. The bots and Claude Code claim nothing that isn't in it.
 - Add proof (client results, numbers) only if it is public and true, each with its link.
 - Fill `## Claude jobs` (who approves the 8:00 list, who starts Claude Code) and `## Owners` (who owns each bot's KPI). One person can do all of it.
+- For LinkedIn: pick `li-ask`, `li-engager` and `li-competitor-engager` under `## Top signals` if your buyers are there, and list up to 10 profile or company page URLs under `## LinkedIn watchlist`. They run once a LinkedIn data tool is connected (step 8).
 - With Node installed, run `npm install` once, then `node bin/gtm.js check`. Every section shows `ok`, `MISS` (a bot needs it) or `todo` (nice to have).
 
 `examples/acme/PLAYBOOK.md` shows a finished Playbook for a fictional company.
@@ -133,9 +135,9 @@ For each row, create a new bot and paste the same message as step 2, with **`01-
 
 | # | Folder | Bot | What it does |
 |---|---|---|---|
-| 1 | `02-market-scout` | Market Scout | Buyers asking for help on X, buying signals on the web, scored; X reply drafts |
+| 1 | `02-market-scout` | Market Scout | Buyers asking for help on X, buying signals on the web, scored; X reply drafts; asks Claude Code to read LinkedIn |
 | 2 | `03-pipeline-builder` | Pipeline Builder | Turns signals into research and sequence jobs for Claude Code |
-| 3 | `04-content-desk` | Content Desk | Reads what buyers say on X and proposes posts on it |
+| 3 | `04-content-desk` | Content Desk | Reads what buyers say on X and the LinkedIn questions on the Board, and proposes posts on them |
 | 4 | `05-revenue-desk` | Revenue Desk | Proposes the inbox and call-prep jobs, chases replies left waiting |
 | 5 | `06-revops-scorekeeper` | RevOps Scorekeeper | Keeps the Board current, posts the Friday scoreboard |
 
@@ -161,7 +163,7 @@ The bots connect to three things only:
 
 | Priority | Tool | Why |
 |---|---|---|
-| **Must** | X (built into Grok) | Market Scout and Content Desk read it |
+| **Built in** | X search (comes with Grok, nothing to connect) | Market Scout and Content Desk search it for buyers, whether or not you post on X |
 | **Must** | Google Sheets, through Grok Bot's Google Drive plugin | The GTM Board |
 | **Optional** | Slack | The 8:00 brief in Slack too |
 
@@ -175,6 +177,8 @@ Keys go into each connector's settings, **never into a chat or the repo**.
 
 **Done when:** no bot is missing a Must.
 
+No bot connects to LinkedIn: LinkedIn is read by Claude Code, with a data tool (step 8).
+
 ---
 
 ## 8. Set up Claude Code
@@ -183,7 +187,7 @@ Claude Code does the jobs you approve, on your computer, with Frontal's open Cla
 
 1. Install Frontal's plugins, gtm-guard first.
 2. Connect Google Sheets, so Claude Code can read and write the Board.
-3. Connect your private tools: Gmail and Calendar, your CRM, your data tools. Only what you use.
+3. Connect your private tools: Gmail and Calendar, your CRM, your data tools, a LinkedIn data tool if you want LinkedIn signals ([LinkedIn](.claude/README.md#linkedin)). Only what you use.
 4. In Claude Code, say `check my GTM setup`. It writes the result and the routes that are off to the Board's Start here tab, and prints a block starting `CLAUDE CODE CHECK`. Paste that block into the GTM room for the Operator.
 5. Say `run approved jobs on the practice board` once, to see a full run on fictional data before your first real one.
 
@@ -211,12 +215,12 @@ The routines start on the next weekday:
 
 | Time (weekdays) | What happens |
 |---|---|
-| 07:00 | Market Scout: buyers asking on X and signals on the web, scored, to Signals; X reply drafts; a `signal-sweep` job for the signals that need a data tool |
+| 07:00 | Market Scout: buyers asking on X and signals on the web, scored, to Signals; X reply drafts; a `signal-sweep` job for the signals that need a data tool, LinkedIn included |
 | 07:20 | Pipeline Builder: `account-research` and `outbound-sequence` jobs from the new signals |
-| 07:40 Mon, Wed, Fri | Content Desk: one `post-draft` job with three ideas |
+| 07:40 Mon, Wed, Fri | Content Desk: one `post-draft` job with three ideas, from X and the LinkedIn rows on Signals |
 | 07:50 | Revenue Desk: the day's `inbox-triage` and `call-prep` jobs; chases interested replies still unanswered |
 | 08:00 | Operator: **one numbered list** for you |
-| After 08:00 | You, in Claude Code: `run approved jobs` |
+| After 08:00 | You, in Claude Code: `run approved jobs` (the `signal-sweep` job reads LinkedIn; its rows feed the next morning's research) |
 | 18:00 | RevOps Scorekeeper: what is stuck on the Board |
 | Monday 07:30 | Operator: the week's plan and budgets |
 | Friday 16:00 | RevOps Scorekeeper: the scoreboard, one KPI per bot |
@@ -278,7 +282,8 @@ Say `check my GTM setup`. It names what is missing: the Sheets connector, the si
 ### "No new signals" every day
 - Check the bot's run report. A failed search must show as `failed`, not as a quiet day.
 - Make sure the Playbook's buyer words and pains are short and common, the way people actually type on X.
-- Signals that need a data tool (hiring, job changes, LinkedIn engagers) come from `signal-sweep` jobs in Claude Code. If that route is off, `check my GTM setup` says which tool to connect.
+- Signals that need a data tool (hiring, job changes, LinkedIn ask posts and engagers) come from `signal-sweep` jobs in Claude Code. If that route is off, `check my GTM setup` says which tool to connect.
+- No LinkedIn rows: check that a LinkedIn data tool is connected, that the `li-` keys are under `## Top signals`, and that `## LinkedIn watchlist` has URLs (`node bin/gtm.js check` flags an engager key with no watchlist).
 - Real hand-raisers are rare: a few strong ones a week beats a padded list.
 
 ### Usage runs out before Friday

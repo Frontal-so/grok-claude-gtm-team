@@ -58,9 +58,26 @@ Your inbox, calendar, CRM, sending tools and data tools connect to Claude Code, 
 
 - **Gmail and Google Calendar:** Claude's own connectors, in Claude under **Settings > Connectors** ([Claude: Google Workspace connectors](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors)). On Team and Enterprise plans an owner turns them on first.
 - **Apollo, HubSpot, Attio, Salesforce, Instantly, Typefully** and more: the command and sign-in for each official MCP server are in Frontal's [MCP server guide](https://github.com/Frontal-so/go-to-market-orchestrator/blob/main/docs/mcp-servers.md), checked against each vendor's page.
-- **Prospeo, LeadMagic, TheirStack, PredictLeads, Firecrawl, Exa, a LinkedIn data tool:** follow the vendor's own MCP page. If gtm-guard does not know the server's name, add it to `extra_servers` (`claude plugin configure gtm-guard@frontal-gtm` shows the current value).
+- **Prospeo, LeadMagic, TheirStack, PredictLeads, Firecrawl, Exa:** follow the vendor's own MCP page. If gtm-guard does not know the server's name, add it to `extra_servers` (`claude plugin configure gtm-guard@frontal-gtm` shows the current value).
+- **A LinkedIn data tool:** see [LinkedIn](#linkedin) below.
 
 Keys go into each tool's connector settings, never into this repo, the Board, the Playbook or a chat. Prefer sign-in (OAuth) where the vendor offers it. Keep keyed servers at the default local scope, so they never land in a file you commit.
+
+### LinkedIn
+
+The team reads LinkedIn only here, in Claude Code, through a LinkedIn data tool, in the `signal-sweep` route. It looks for two things: LinkedIn posts where someone asks for a recommendation in your category (`li-ask`), and the people who commented on or liked the posts on your watchlist (`li-engager` for your posts and the voices your buyers follow, `li-competitor-engager` for competitors' posts). It never likes, comments, connects or messages anyone.
+
+1. **Pick a tool Claude Code can call.** Two data platforms with their own hosted MCP server and sign-in, as their docs read on 4 December 2026. Neither MCP page promises LinkedIn data: that comes from the Actor or Phantom you pick, so check that it searches posts and returns a post's comments and reactions, without a LinkedIn login, before you add the `li-` keys.
+   - **Apify**, server `https://mcp.apify.com` ([Apify docs](https://docs.apify.com/platform/integrations/mcp)). LinkedIn reading runs through Actors from Apify's Store: you need one that returns a post's comments and reactions, and one that searches posts.
+   - **PhantomBuster**: `claude mcp add --transport http phantombuster https://mcp.phantombuster.com`, with an OAuth sign-in the first time ([PhantomBuster docs](https://hub.phantombuster.com/docs/mcp-server)). Its server runs and manages your Phantoms and offers "a curated set of capabilities", not the whole PhantomBuster API; the page does not say which Phantoms work through it.
+
+   We have not tested either one with this team. We found no MCP server for Trigify, so this setup gives Claude Code no direct way to call it.
+2. **Never your own LinkedIn account.** If a tool asks for a LinkedIn login or session cookie, do not give it yours or your founder's: pick a tool or an Actor that does not need one. LinkedIn says it does not permit third-party software that scrapes it, and that members who use such tools "risk having their accounts restricted or shut down" ([LinkedIn Help](https://www.linkedin.com/help/linkedin/answer/a1341387)). Read the tool's terms and LinkedIn's before you connect one. Whether you use one is your call.
+3. **Tell gtm-guard its name.** Add the server's name to `extra_servers`, as for any data tool above. Claude also asks before the first credit-spending call of every run.
+4. **Fill the Playbook.** Add `li-ask`, `li-engager` and, if you watch competitors, `li-competitor-engager` to `## Top signals`. List up to 10 profile or company page URLs under `## LinkedIn watchlist`: yours first (founder and company page), then competitors', then the voices your buyers follow. `li-ask` needs no watchlist; the two engager keys do, and `node bin/gtm.js check` says when one is missing.
+5. **Check.** `check my GTM setup` (step 5) turns `signal-sweep` on once a tool for one of your keys is connected. It sees the server, not what your Actor or Phantom returns: the first sweep shows that, and a key the tool cannot serve comes back `failed` with the reason, never as nothing new. From then on Market Scout proposes one `signal-sweep` job a morning for the keys it cannot read itself. The LinkedIn rows come back to the Signals tab already scored (40 to 100, at most 10 a job), Market Scout sets their tier the next morning, Pipeline Builder turns them into research and LinkedIn-first sequences, and Content Desk reads their questions for post ideas.
+
+To see a LinkedIn sweep before you connect anything, run the practice board (step 6): `linkedin.csv` stands in for the data tool.
 
 ## 5. Check
 

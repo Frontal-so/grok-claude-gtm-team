@@ -45,7 +45,7 @@ Budget: at most 10 searches (X and web) per run. Spend them on the keys listed f
 | `job-change` | where the people on the Playbook's champions list work now | Apollo |
 | `tech-adoption`, `tech-removal` | when a tool first or last appeared at an account | TheirStack |
 | `website-change` | a saved copy of the home and pricing pages to compare | Firecrawl |
-| `li-ask`, `li-competitor-engager`, `li-engager` | LinkedIn posts and who commented on or liked them, from the Playbook's LinkedIn watchlist | a LinkedIn data tool (Apify, Trigify or PhantomBuster) |
+| `li-ask`, `li-competitor-engager`, `li-engager` | LinkedIn posts asking for a recommendation, and who commented on or liked the posts on the Playbook's LinkedIn watchlist | a LinkedIn data tool (Apify or PhantomBuster) |
 
 If [YOUR TOP SIGNALS] holds any of these keys, propose one `signal-sweep` job with `propose-claude-job`:
 - `input_ids`: empty

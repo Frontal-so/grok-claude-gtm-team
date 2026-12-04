@@ -5,7 +5,7 @@ Every bot and Claude Code read this file before every run. Only people change it
 Fill this in by telling the Operator `Run day-one-setup for https://yourcompany.com`, or with `node optional/xai-radar/bin/xai.js setup --url https://yourcompany.com --apply`. Then check every line.
 
 **Website:** (https://yourcompany.com)
-**X:** (@yourhandle)
+**X:** (@yourhandle, or leave it out if you do not post on X)
 
 ## Principles
 - Every touch needs a reason we can link to. No source, no send.
@@ -47,7 +47,7 @@ Fill this in by telling the Operator `Run day-one-setup for https://yourcompany.
 - (your own team's X handles and domains, current customers, open deals)
 
 ## LinkedIn watchlist (Claude Code pulls engagers from these)
-Needs a LinkedIn data tool connected to Claude Code (Apify, Trigify or PhantomBuster). Up to 10 public profile or company page URLs.
+Needs a LinkedIn data tool connected to Claude Code (Apify or PhantomBuster, `.claude/README.md` step 4). Up to 10 public profile or company page URLs. Needed for `li-engager` and `li-competitor-engager`; `li-ask` works without it.
 - (Ours: founder profile URL, company page URL)
 - (Competitors: their company pages and founders)
 - (Category voices: people our buyers follow)

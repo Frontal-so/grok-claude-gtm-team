@@ -8,11 +8,13 @@ Every bot and every route works without its optional tools: it says which step i
 
 | Tool | What for | Bots | Needed? |
 |---|---|---|---|
-| X (built into Grok) | Buyers asking on X, trends, founder voice | Market Scout, Content Desk, Operator | Yes |
+| X (built into Grok) | Buyers asking on X, trends, founder voice (when the founder posts on X) | Market Scout, Content Desk, Operator | Built in |
 | Google Sheets, through Grok Bot's Google Drive plugin | The GTM Board | All six | Yes |
 | Slack | The morning brief and alerts, outside the room | Operator, RevOps Scorekeeper | Optional |
 
 Web search is built into Grok too. The Playbook is a file in your repo, which the bots read from their copy.
+
+No bot connects to LinkedIn. Reading LinkedIn takes a data tool, and data tools connect to Claude Code (below); its LinkedIn rows reach the bots through the Signals tab.
 
 **The Board connection, tested live on 4 December 2026.** One bot added a row to the Board's Claude Jobs tab through the Google Drive plugin from Grok Bot's plugin catalog (`sheets_read_range`, then `sheets_append_values`), and every value was stored as text. Grok's own **Settings, then Connect Apps, then Google Drive** gave the same bot five file tools and none that writes a cell, so it is not the way to the Board. The plugin asks for full Drive access and brings Docs, Slides, share and delete tools along with the Sheets ones; Google lists that access as given to grok.com and cursor.com. Sign it in with a Google account that holds nothing but the Board (`SETUP-GUIDE.md`, step 7), so those tools cannot reach any of your files except the Board you shared with it.
 
@@ -32,7 +34,7 @@ Two columns say how far each tool has been checked. **Tested** is `live` when th
 | Prospeo or LeadMagic | Find and verify work emails | account-research | Recommended | practice board | Prospeo built in; LeadMagic not watched |
 | TheirStack | Hiring and tech-stack signals | signal-sweep | Optional | not yet | not watched |
 | PredictLeads | Funding, expansion and news signals | signal-sweep | Optional | not yet | not watched |
-| LinkedIn data tool (Apify, Trigify or PhantomBuster) | Read-only: people who commented on or liked watchlist posts, LinkedIn ask posts | signal-sweep | Optional | not yet | not watched |
+| LinkedIn data tool (Apify or PhantomBuster; `.claude/README.md`, LinkedIn) | Reads only (the route's rule; the server may offer more): LinkedIn posts asking for a recommendation, people who commented on or liked watchlist posts | signal-sweep | Optional | practice board | not watched |
 | Exa or Firecrawl | Company research, website changes | account-research, signal-sweep | Optional | not yet | not watched |
 | Instantly or HeyReach | Read sending numbers and deliverability | pipeline-review | Optional | not yet | built in |
 | Typefully | Post drafts, unscheduled | post-draft | Optional | not yet | built in: a draft asks, scheduling or publishing is refused |
@@ -45,7 +47,7 @@ Each tool spends your own credits. Each route states its cap in `.claude/routes.
 - Nothing private to a Grok bot: no inbox, calendar, CRM, sending tool or paid data tool.
 - No route that calls a send tool. Some connectors can send (Claude's Gmail connector can): no route uses their send tools, and gtm-guard in `block-sends` mode refuses them if anything tries.
 - No permission to post on X or LinkedIn.
-- Never your own LinkedIn login or session cookie: the LinkedIn data tool uses its own account, so your profile is never at risk.
+- Never your own or your founder's LinkedIn login or session cookie. If a LinkedIn tool asks for one, pick a tool that does not need it. That keeps your profile out of the tool, but LinkedIn says it does not permit third-party software that scrapes it ([LinkedIn Help](https://www.linkedin.com/help/linkedin/answer/a1341387)): read the tool's terms and LinkedIn's before you connect one.
 - No admin rights on the ad accounts. No delete rights on the CRM.
 
 ## Keys

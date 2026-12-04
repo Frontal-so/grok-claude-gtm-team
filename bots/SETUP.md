@@ -1,6 +1,6 @@
 # Set up your GTM team: six Grok bots in one room, Claude Code for the work
 
-Six Grok bots keep the day moving for [YOUR COMPANY]. They read X, keep the schedule, write down the jobs worth doing and bring you one approval list at 8:00. Claude Code does the jobs you approve, with Frontal's open Claude skills, and writes the results back to the same sheet. Drafts only. A human approves every send.
+Six Grok bots keep the day moving for [YOUR COMPANY]. They read X, keep the schedule, write down the jobs worth doing and bring you one approval list at 8:00. Claude Code does the jobs you approve, with Frontal's open Claude skills, and writes the results back to the same sheet. LinkedIn is read on Claude Code's side, with a LinkedIn data tool, in the `signal-sweep` jobs Market Scout proposes. Drafts only. A human approves every send.
 
 This file is the reference: the room, the GTM Board's tabs, columns and statuses, how a Claude job moves, and the routine times. `SETUP-GUIDE.md` walks you through the setup step by step.
 
@@ -27,7 +27,7 @@ Every bot and Claude Code read the same two files. Bot memory is private, so thi
 
 | Tab | Written by | Read by | Columns |
 |---|---|---|---|
-| Signals | Market Scout (X and web), Claude Code (signal-sweep, account-research); Pipeline Builder (status only) | Pipeline Builder, Operator | id, bot, timestamp, source_link, signal_type, account, domain, person, title, x_handle, linkedin, evidence, signal_date, why_now, score, tier, stack_ids, email, email_status, status |
+| Signals | Market Scout (X and web), Claude Code (signal-sweep, LinkedIn included; account-research); Pipeline Builder (status only) | Pipeline Builder, Operator | id, bot, timestamp, source_link, signal_type, account, domain, person, title, x_handle, linkedin, evidence, signal_date, why_now, score, tier, stack_ids, email, email_status, status |
 | Accounts | Claude Code (account-research) | Pipeline Builder, RevOps Scorekeeper | id, bot, timestamp, source_link, signal_ids, account, domain, industry, headcount, location, fit_score, tier, reasons, status |
 | Contacts | Claude Code (account-research); Pipeline Builder (status only) | Pipeline Builder, Revenue Desk | id, bot, timestamp, source_link, account_id, signal_ids, name, title, role, line, linkedin, x_handle, email, email_status, email_source, verified_at, status |
 | Drafts | Claude Code; Market Scout (X replies); the Operator records your answer | Operator (the 8:00 list) | id, bot, timestamp, source_link, channel, step, contact_id, signal_id, recipient, subject, body, grade, status, decided_at, decision_note |
@@ -44,7 +44,7 @@ The **Start here** tab carries two cells that Claude Code writes when you say `c
 Status values, by tab:
 - **Signals:** new, watch (waiting for a second signal), listed (Pipeline Builder put it in a research job; back to new when that job is skipped or expires), failed
 - **Accounts:** new, needs data, stacked, handed_off, no buyer found, rejected, skipped, failed
-- **Contacts:** ready, catch-all, no email, rejected, handed_off (in a sequence job; back to ready or catch-all when that job is skipped or expires)
+- **Contacts:** ready, catch-all, no email, rejected, handed_off (in a sequence job; back to ready, catch-all or no email when that job is skipped or expires)
 - **Drafts:** needs approval, blocked, approved, edited, skipped, sent_by_human, failed. Channel is one of email, linkedin, x-reply, x-dm, post, ads, crm.
 - **Replies:** new, needs approval, approved, edited, skipped, sent_by_human. Category is one of interested, question, objection, referral / wrong person, not now, out of office, unsubscribe, other. A `not now` summary ends with `back on YYYY-MM-DD`.
 - **Claude Jobs:** proposed (a bot wrote it and it waits for the 8:00 list), approved (you said yes in the room), running (Claude Code is on it), done (result written back), needs input (Claude stopped and asks you something in error), failed (the run broke and error says why), skipped (you said no), expired (no answer two weekdays after it was written)
@@ -104,9 +104,9 @@ Claude Code runs only the routes in this table. A brief can narrow a route, neve
 
 | Route | Proposed by | What Claude Code does | Writes back to |
 |---|---|---|---|
-| `signal-sweep` | Market Scout | Sweeps the Playbook's top signals that need a data tool (hiring, job changes, tech changes, website changes, LinkedIn engagers) | Signals |
+| `signal-sweep` | Market Scout | Sweeps the Playbook's top signals that need a data tool (hiring, job changes, tech changes, website changes, LinkedIn ask posts and engagers) | Signals |
 | `account-research` | Pipeline Builder | Checks fit and why now for the named accounts, finds the buying committee, verifies emails | Signals, Accounts, Contacts |
-| `outbound-sequence` | Pipeline Builder | Writes email and LinkedIn sequences for contacts marked `ready` | Drafts (email, linkedin) |
+| `outbound-sequence` | Pipeline Builder | Writes email and LinkedIn sequences for contacts marked `ready`, LinkedIn first for LinkedIn signals, and LinkedIn only for a contact with no email that the brief names | Drafts (email, linkedin) |
 | `post-draft` | Content Desk | Writes posts from the ideas in the brief | Drafts (post) |
 | `inbox-triage` | Revenue Desk | Reads new replies, sorts them, drafts the answers | Replies |
 | `call-prep` | Revenue Desk | Briefs for the day's meetings and follow-ups for yesterday's | Drafts (email), brief in `result_link` |
@@ -119,7 +119,7 @@ Claude Code runs only the routes in this table. A brief can narrow a route, neve
 - **The approver** named in the Playbook answers the 8:00 list.
 - **The Claude runner** named in the Playbook says `run approved jobs` on the same weekday, by the time the Playbook sets (10:00 unless you change it). The approver and the runner can be the same person.
 - An approved job not started by the next 8:00 list goes under FAILURES as `approved, not run`. It stays approved.
-- A proposed job still unanswered two weekdays after it was written is set to `expired` by the Operator. At its next run, the bot that proposed it sets the job's signals and contacts back (`listed` to `new`, `handed_off` to `ready` or `catch-all`), the same as for a job you skipped, so it can propose them again while the reason still holds. A failed job keeps its signals and contacts until you `retry` or `skip` it.
+- A proposed job still unanswered two weekdays after it was written is set to `expired` by the Operator. At its next run, the bot that proposed it sets the job's signals and contacts back (`listed` to `new`, `handed_off` to `ready`, `catch-all` or `no email`), the same as for a job you skipped, so it can propose them again while the reason still holds. A failed job keeps its signals and contacts until you `retry` or `skip` it.
 - Each bot has one KPI, and a person owns it. The Playbook's `## Owners` names them, and the Friday scoreboard reports each KPI to its owner.
 - A job past its `due` time is marked `late` on the list.
 
@@ -151,9 +151,9 @@ Create each bot and connect it to the repo with the install message in `SETUP-GU
 | Folder | Bot | Its job | KPI (its owner is named in the Playbook) |
 |---|---|---|---|
 | `01-operator` | Operator | Runs the room: the 8:00 list, your answers, the Playbook, the weekly plan | Approved Claude jobs run the same weekday |
-| `02-market-scout` | Market Scout | Finds buyers asking for help on X and buying signals on the web, scores them, drafts X replies | Signals that become approved research |
+| `02-market-scout` | Market Scout | Finds buyers asking for help on X and buying signals on the web, scores them, drafts X replies; asks Claude Code to read LinkedIn askers and engagers | Signals that become approved research |
 | `03-pipeline-builder` | Pipeline Builder | Turns signals into research, contacts and sequences, through Claude jobs | Interested replies from its sequences |
-| `04-content-desk` | Content Desk | Reads what buyers say on X and proposes posts on it | Posts shipped |
+| `04-content-desk` | Content Desk | Reads what buyers say on X and the LinkedIn questions on the Board, and proposes posts on them | Posts shipped |
 | `05-revenue-desk` | Revenue Desk | Keeps replies and meetings moving: proposes inbox and call-prep jobs, chases what waits | Interested replies left unanswered past one weekday (target 0) |
 | `06-revops-scorekeeper` | RevOps Scorekeeper | Keeps the Board current and posts the Friday scoreboard | Stuck items at Friday 16:00 (target 0) |
 
@@ -173,9 +173,9 @@ On Mondays, each bot's first routine starts by pulling the repo (`git -C /worksp
 
 | Time (weekdays) | Who | Does |
 |---|---|---|
-| 07:00 | Market Scout | Buyers asking on X and signals on the web, scored, to Signals; X reply drafts; proposes `signal-sweep` for the signals that need a data tool |
+| 07:00 | Market Scout | Buyers asking on X and signals on the web, scored, to Signals; X reply drafts; proposes `signal-sweep` for the signals that need a data tool, LinkedIn included |
 | 07:20 | Pipeline Builder | Reads new Signals, Accounts and Contacts; proposes `account-research` and `outbound-sequence` |
-| 07:40 Mon, Wed, Fri | Content Desk | What buyers say on X this week; proposes one `post-draft` job with three ideas |
+| 07:40 Mon, Wed, Fri | Content Desk | What buyers say on X this week and the LinkedIn questions on Signals; proposes one `post-draft` job with three ideas |
 | 07:50 | Revenue Desk | Proposes the day's `inbox-triage` and `call-prep`; chases interested replies still unanswered |
 | 08:00 | Operator | One brief, one numbered list: drafts, Claude jobs, failures |
 | after 08:00 | You, in Claude Code | `run approved jobs` |

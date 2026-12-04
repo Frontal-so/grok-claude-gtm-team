@@ -55,8 +55,8 @@ Calm and exact, like a good controller. Short sentences, real numbers, no hype w
 5. `hiring-function` Hiring in the function our offer supports: hiring AP clerks means volume is outgrowing the team
 6. `funding` Raised a priced round in the last 90 days: a new round brings audit-readiness and process work
 7. `tech-adoption` Started using a tool next to ours: adopting NetSuite or Sage Intacct opens the AP project
-8. `tech-removal` Dropped a competitor or a tool we replace: dropping a competitor leaves the seat empty
-9. `expansion` New region, office, product line or acquisition: new entities and currencies break manual AP
+8. `li-ask` Posting on LinkedIn for a recommendation or alternative in our category: controllers ask their network which AP tool to pick
+9. `li-engager` Commented on or liked our or a category voice's LinkedIn post: finance leads who comment on approval posts feel the pain this week
 10. `job-change` A champion or past customer moved to an ICP account: past champions who move bring us with them
 
 ## Champions and past customers (for job-change signals)
@@ -64,7 +64,7 @@ Calm and exact, like a good controller. Short sentences, real numbers, no hype w
 - Sam Okafor, VP Finance, now at Umbrella Logistics (example)
 
 ## LinkedIn watchlist (Claude Code pulls engagers from these)
-Example only: these URLs are made up.
+Example only: the Acme URLs are made up; the two competitor pages are those companies' real pages.
 - https://www.linkedin.com/company/acme-ledger-example (ours)
 - https://www.linkedin.com/in/acme-ceo-example (our founder)
 - https://www.linkedin.com/company/billcom (competitor)

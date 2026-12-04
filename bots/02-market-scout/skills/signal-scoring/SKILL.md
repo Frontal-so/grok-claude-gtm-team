@@ -1,6 +1,6 @@
 ---
 name: signal-scoring
-description: Score buying signals 0-100 for timing and stack them per account, then set the priority tier (Hot, Warm, Watch) that decides what goes to Pipeline Builder today. Use after hand-raiser-hunt and signal-sweep, on unscored rows Claude Code wrote from a signal-sweep job, before writing Signals rows, or when the human asks how hot an account is or why one signal ranks above another. Uses only signals already on the record; never adds one.
+description: Score buying signals 0-100 for timing and stack them per account, then set the priority tier (Hot, Warm, Watch) that decides what goes to Pipeline Builder today. Use after hand-raiser-hunt and signal-sweep, on rows Claude Code wrote from a signal-sweep job without a tier, before writing Signals rows, or when the human asks how hot an account is or why one signal ranks above another. Uses only signals already on the record; never adds one.
 ---
 
 # Signal scoring
@@ -52,7 +52,7 @@ A Ripening signal is still written, as a Watch row, so that it can stack and com
 
 Gather this run's signals and any Signals tab rows on the same account from the last 90 days that have not expired. Match on domain first, then company name.
 
-1. **Anchor:** start from the highest base score on the account: weight x factor, worked out again from each row's `signal_type` and `signal_date`. Never start from the `score` column, which already holds the last stack.
+1. **Anchor:** start from the highest base score on the account: weight x factor, worked out again from each row's `signal_type` and `signal_date`. Never start from the `score` column, which already holds the last stack. `x-*` and `li-*` rows have no weight here: their base is the score they arrived with, which is their `score` while `stack_ids` is empty, and after a stack their `score` less the +8s and +6 that stack added.
 2. **Agreement:** add **+8** for each other signal of a different key, up to **+24**. Two rows of the same key (two articles about one round) count once; keep the stronger.
 3. **Who and why:** if the account has at least one person-level signal (`x-ask`, `x-switch`, `x-pain`, `li-ask`, `li-competitor-engager`, `li-engager`, `new-exec`, `job-change`, `competitor-complaint`, `event`) and at least one company-level signal, add **+6**. You know the reason and the person to say it to.
 4. Cap at 100.

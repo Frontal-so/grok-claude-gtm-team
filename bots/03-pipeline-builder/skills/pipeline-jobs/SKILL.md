@@ -15,11 +15,11 @@ From the Playbook: the ICP and the Never prospect list. From the GTM Board: this
 
 From the Board:
 - **Signals** with status `new` and tier Hot or Warm.
-- **Contacts** with status `ready` or `catch-all` that are in no `outbound-sequence` job yet.
+- **Contacts** that are in no `outbound-sequence` job yet: status `ready` or `catch-all`, and status `no email` when their signal is `li-ask`, `li-competitor-engager` or `li-engager` and they have a LinkedIn URL.
 - **Replies** Revenue Desk handed over: `not now` replies whose come-back date is today or past, and referrals that name a new person.
 - **Claude Jobs**: your jobs that are `proposed`, `approved`, `running`, `needs input` or `failed`, so you never propose the same work twice (a failed job can still be retried).
 
-**Give back what an ended job held.** For each of your jobs that is `skipped` or `expired`: set its signals that are still `listed` back to `new`, and its contacts that are still `handed_off` back to `ready` (or `catch-all` when their `email_status` is catch-all). Leave any that another of your jobs names in `input_ids`, unless that job is `skipped` or `expired` too. Do this before you pick, so they can be picked again today while their reason holds.
+**Give back what an ended job held.** For each of your jobs that is `skipped` or `expired`: set its signals that are still `listed` back to `new`, and its contacts that are still `handed_off` back to `ready` (or `catch-all` when their `email_status` is catch-all, or `no email` when they have none). Leave any that another of your jobs names in `input_ids`, unless that job is `skipped` or `expired` too. Do this before you pick, so they can be picked again today while their reason holds.
 
 ## 2. The research job
 
@@ -41,13 +41,14 @@ Then set each of those signals to `listed`.
 Pick the contacts:
 1. Contacts with status `ready`, in no sequence job yet.
 2. Contacts with status `catch-all`: include them only if the account is Hot, and say so in the brief, so the human decides when approving.
-3. `not now` replies whose date has come: one item each, with the `REP-` id.
+3. Contacts with status `no email` whose signal is `li-ask`, `li-competitor-engager` or `li-engager` and who have a LinkedIn URL: include them for LinkedIn steps only, and say so in the brief. Claude Code writes LinkedIn first for every contact found on LinkedIn.
+4. `not now` replies whose date has come: one item each, with the `REP-` id.
 
-**Chain it for Hot signals.** If today's research job holds at least one Hot signal, the sequence job also names that research job in `input_ids` (`JOB-...`). Claude Code runs the research first, then writes sequences for the contacts it found `ready`. Both jobs go on the same 8:00 list.
+**Chain it for Hot signals.** If today's research job holds at least one Hot signal, the sequence job also names that research job in `input_ids` (`JOB-...`). Claude Code runs the research first, then writes sequences for the contacts it found `ready`. When the research job holds an `li-*` signal, the brief also says `LinkedIn only for anyone found from SIG-... with no email`, so Claude Code writes `li-1` and `li-2` for them. Both jobs go on the same 8:00 list.
 
 Write one `outbound-sequence` job:
 - `input_ids`: the contact ids, the `REP-` ids, and today's research job id when chained
-- `brief`: who gets a sequence and the reason to write to each, from their signal. Name every catch-all address and every come-back. Example: `Sequences for the 4 contacts at Initech and Hooli (ready), and for the people today's research finds at Acme (Hot: funding on Nov 18). 1 catch-all address at Hooli (CON-...).`
+- `brief`: who gets a sequence and the reason to write to each, from their signal. Name every catch-all address, every LinkedIn-only contact and every come-back. Example: `Sequences for the 4 contacts at Initech and Hooli (ready), and for the people today's research finds at Acme (Hot: funding on Nov 18). 1 catch-all address at Hooli (CON-...).`
 - `due`: today if chained or holding a Hot signal, otherwise tomorrow
 
 Then set each contact in the job to `handed_off`.

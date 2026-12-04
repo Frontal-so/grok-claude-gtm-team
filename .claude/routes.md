@@ -63,9 +63,9 @@ Proposed by Market Scout for the signal keys that need a data tool.
 | `job-change` | Apollo | web search to confirm |
 | `tech-adoption`, `tech-removal` | TheirStack | job posts that name the tool |
 | `website-change` | Firecrawl or Exa | none |
-| `li-ask`, `li-competitor-engager`, `li-engager` | a LinkedIn data tool (Apify, Trigify or PhantomBuster) | none |
+| `li-ask`, `li-competitor-engager`, `li-engager` | a LinkedIn data tool (Apify or PhantomBuster, `.claude/README.md` step 4) | none |
 
-- **Writes:** Signals rows with `bot` = `Claude Code` and `status` = `new`. `score` and `tier` stay empty: Market Scout scores them on its next run. The one exception: `li-*` rows carry the engager score (40 to 100) in `score`, with `tier` empty.
+- **Writes:** Signals rows with `bot` = `Claude Code` and `status` = `new`. `score` and `tier` stay empty: Market Scout scores them on its next run. The one exception: `li-*` rows carry the engager score (40 to 100) in `score`, with `tier` empty for Market Scout to set on its next run.
 - **Cap:** 12 rows and 30 data-tool calls per job; for LinkedIn, 10 posts and 3 post searches.
 - **Done when:** every key in the brief was swept or reported as skipped (no tool) or failed (tool error). If no key could run, the job is `needs input` and `error` names the tool to connect.
 
@@ -98,7 +98,7 @@ Proposed by Pipeline Builder only.
 
 ## outbound-sequence
 
-Proposed by Pipeline Builder only. The contacts named in `input_ids` are `handed_off` (Pipeline Builder sets that when it writes the job): write for those whose `email_status` is `verified`, and for a `catch-all` address only if the brief names it. The job may also name the day's `account-research` job in `input_ids`: then it runs after that job and works on the contacts it found `ready` (and `catch-all`, only if the brief names them).
+Proposed by Pipeline Builder only. The contacts named in `input_ids` are `handed_off` (Pipeline Builder sets that when it writes the job): write for those whose `email_status` is `verified`, for a `catch-all` address only if the brief names it, and for a contact with no email only on LinkedIn, only if their signal is `li-ask`, `li-competitor-engager` or `li-engager`, they have a LinkedIn URL and the brief names them. The job may also name the day's `account-research` job in `input_ids`: then it runs after that job and works on the contacts it found `ready` (and `catch-all`, only if the brief names them; and, LinkedIn steps only, a contact it found with no email from an `li-*` signal, with a LinkedIn URL, only if the brief says so for that signal).
 
 - **Skill:** `gtm-outbound:personalization-writer`, once per message type, on a CSV that `run-jobs` builds from the Board: `contact_name`, `company_name`, `contact_title`, `contact_email`, `signal` (the signal's `why_now`), `personalization_note` (the signal's `evidence` and `source_link`).
 - **The angle comes from the Playbook's Outreach categories:** Signalled = `signal_based`, Engaged = `content_based`, Cold = `problem_led`. A come-back (`REP-` row marked `not now`) opens on what they asked for and when, never on a new pitch.
@@ -113,8 +113,10 @@ Proposed by Pipeline Builder only. The contacts named in `input_ids` are `handed
 | linkedin | li-2 | after they accept | `linkedin_dm` |
 | email | 4 | 18 | `follow_up` (`breakup`), same thread |
 
+- **LinkedIn first for LinkedIn signals.** When the contact's signal is `li-ask`, `li-competitor-engager` or `li-engager`, they met the topic on LinkedIn, so LinkedIn goes first and email waits: `li-1` on day 1, `li-2` after they accept, and the email steps on days 6, 9, 16 and 23. Nothing goes out on its own, so the days are the order for the person who sends: when someone answers on LinkedIn, skip their email drafts. The connection note picks up the conversation they were in, their comment or the post's topic, and never says "I saw you liked" or "I saw your comment". For `li-ask`, the note may answer their question in one line, with no pitch. A contact with no email gets `li-1` and `li-2` only. The Drafts tab has no day column, so `result_summary` names these contacts and says their emails start on day 6, unless they answer on LinkedIn first, and the Operator posts it with the next list.
+
 - **Writes:** Drafts rows, one per message: `bot` `Claude Code`, `contact_id`, `signal_id`, `recipient` (the email, or the LinkedIn URL), `subject`, `body`, `grade` (the skill's confidence: high, medium or low), `source_link` (where the personal detail came from), `status` `needs approval`. A `low` draft is written with `status` `blocked` and the missing detail in `grade` (for example `low: no detail beyond the job title`).
-- **Never:** a customer name, number or result that is not in the Playbook's Proof section. A contact with no LinkedIn URL gets no LinkedIn steps. A contact on the Never prospect list or in `data/suppression.csv` gets nothing, and the summary says so.
+- **Never:** a customer name, number or result that is not in the Playbook's Proof section. A contact with no LinkedIn URL gets no LinkedIn steps, and one with neither a usable email nor a LinkedIn URL gets nothing. A contact on the Never prospect list or in `data/suppression.csv` gets nothing, and the summary says so.
 - **Cap:** 10 contacts per job, 6 drafts each.
 
 ## post-draft

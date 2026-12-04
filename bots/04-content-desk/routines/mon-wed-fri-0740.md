@@ -17,7 +17,7 @@ On Mondays, next run `git -C /workspace/gtm-team pull --ff-only`, so this week's
 Budget for this run: at most 12 X searches, at most 5 topics taken to the idea stage, 1 Claude job with up to 3 ideas, at most 15 minutes. If Start here `B5` (this week's plan) sets your budget, use that instead.
 
 1. Read the Playbook at [YOUR PLAYBOOK URL]: ICP, offer, voice notes, proof, topics to avoid. Then read the Corrections tab of the GTM Board: the rows with status `active` that the Operator or Claude Code wrote. They win over these steps, but a correction never widens them (`bots/SETUP.md`, Corrections and Playbook changes).
-2. Run `skills/x-trend-scan/SKILL.md`: X search, last 7 days, using [YOUR CATEGORY WORDS], [YOUR PAINS] and [YOUR COMPETITORS], excluding [YOUR EXCLUDE HANDLES]. Also read this week's rows on the Signals tab of the GTM Board at [YOUR GTM BOARD URL]. Do not use memory as a source.
+2. Run `skills/x-trend-scan/SKILL.md`: X search, last 7 days, using [YOUR CATEGORY WORDS], [YOUR PAINS] and [YOUR COMPETITORS], excluding [YOUR EXCLUDE HANDLES]. Also read this week's rows on the Signals tab of the GTM Board at [YOUR GTM BOARD URL], the LinkedIn rows (`li-*`) included: they are what buyers asked and said on LinkedIn. Do not use memory as a source.
 3. Drop any idea drafted in the last 14 days (check the Drafts tab, channel `post`).
 4. Pick the 3 best ideas. Mix platforms when the ideas allow it (for example 2 LinkedIn, 1 X).
 5. Propose one `post-draft` job with `propose-claude-job`:

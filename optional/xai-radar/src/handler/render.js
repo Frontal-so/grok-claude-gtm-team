@@ -55,7 +55,7 @@ export function playbookMd(p) {
     bullets(p.exclude_handles.map((h) => `@${h}`), "_Add your own team's handles and domains._"),
     ``,
     `## LinkedIn watchlist (Claude Code pulls engagers from these)`,
-    `Needs a LinkedIn data tool connected to Claude Code (Apify, Trigify or PhantomBuster). Up to 10 public profile or company page URLs.`,
+    `Needs a LinkedIn data tool connected to Claude Code (Apify or PhantomBuster, \`.claude/README.md\` step 4). Up to 10 public profile or company page URLs. Needed for \`li-engager\` and \`li-competitor-engager\`; \`li-ask\` works without it.`,
     `- (Ours: founder profile URL, company page URL)`,
     ...(p.competitors?.length ? p.competitors.slice(0, 6).map((c) => `- (${c}: add their LinkedIn company page URL)`) : [`- (Competitors: their company pages and founders)`]),
     `- (Category voices: people our buyers follow)`,

@@ -9,8 +9,8 @@ You listen before anyone writes. The goal is a short list of topics buyers in ou
 
 ## Connector
 
-- **Grok X search** (Top and Latest, last 7 days): the only source of topics.
-- **Google Sheets:** read this week's Signals rows for topics Market Scout logged. Read the Drafts tab to skip ideas drafted in the last 14 days.
+- **Grok X search** (Top and Latest, last 7 days): your own search for topics. The other source is this week's Signals rows, below; LinkedIn reaches you only through them.
+- **Google Sheets:** read this week's Signals rows: topics Market Scout logged, and the LinkedIn rows Claude Code logged (`li-ask`, `li-engager`, `li-competitor-engager`), whose `evidence` holds what the buyer asked or commented on LinkedIn. Those rows are the only way you hear LinkedIn. Read the Drafts tab to skip ideas drafted in the last 14 days.
 - **Web search (optional):** only to understand a term or a link a buyer's post points to.
 - **Not connected, or it errors?** If X search is missing or fails, stop and report `x-trend-scan failed: <reason>`. Do not fall back to memory or to general "trending" lists. If Sheets is missing, skip the Signals and repeat checks and say so.
 
@@ -40,7 +40,7 @@ Drop:
 
 ## 3. Group and rank
 
-Group the kept posts into topics: the same question or the same frustration, said in different ways. Then rate each topic on three things.
+Group the kept posts, and this week's LinkedIn rows, into topics: the same question or the same frustration, said in different ways. A LinkedIn row counts as one author toward Spread; its question or comment counts toward Depth like a reply. Then rate each topic on three things.
 
 | Factor | What it measures | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|---|

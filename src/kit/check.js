@@ -38,6 +38,13 @@ export function splitSections(md) {
 
 const realLines = (lines) => lines.filter((l) => l.trim() && !PLACEHOLDER.test(l) && !/^\|[-| ]+\|$/.test(l.trim()));
 
+// The keys picked under Top signals, as written: "1. `key` ...".
+function topKeys(sections) {
+  const head = Object.keys(sections).find((h) => h.startsWith("Top signals"));
+  if (!head) return [];
+  return [...realLines(sections[head]).join("\n").matchAll(/^\s*\d+\.\s*`([a-z][a-z-]+)`/gm)].map((m) => m[1]).filter((k) => k !== "key");
+}
+
 export function checkPlaybook(md) {
   const sections = splitSections(md);
   const results = [];
@@ -65,8 +72,14 @@ export function checkPlaybook(md) {
     }
     if (s.heading.startsWith("LinkedIn watchlist")) {
       const urls = lines.filter((l) => /https:\/\/(?:www\.)?linkedin\.com\/(?:in|company)\//.test(l)).length;
+      // The two engager keys read the watchlist's posts; li-ask searches posts and needs no watchlist.
+      const engagerKeys = topKeys(sections).filter((k) => k === "li-engager" || k === "li-competitor-engager");
       ok = urls > 0;
       note = ok ? `${urls} profile${urls === 1 ? "" : "s"}` : "no LinkedIn URLs yet (LinkedIn engagers stay off)";
+      if (!ok && engagerKeys.length) {
+        results.push({ ...s, level: "required", ok, note: `${engagerKeys.join(" and ")} picked in Top signals, but no LinkedIn URLs to watch` });
+        continue;
+      }
     }
     if (s.heading === "Claude jobs") {
       const named = (label) => /\S/.test((lines.find((l) => l.includes(`**${label}:**`)) ?? "").split(`**${label}:**`)[1]?.replace(/\(.*?\)/g, "") ?? "");

@@ -48,7 +48,7 @@ For each of the 9 routes in `.claude/routes.md`, compare its "Needs connected" w
 
 | Route | Ready when |
 |---|---|
-| `signal-sweep` | at least one data tool for the keys in the Playbook's Top signals (TheirStack, PredictLeads, Apollo, Firecrawl or Exa, or a LinkedIn data tool), and gtm-guard. Name the keys it cannot run |
+| `signal-sweep` | at least one data tool for the keys in the Playbook's Top signals (TheirStack, PredictLeads, Apollo, Firecrawl or Exa, or a LinkedIn data tool), and gtm-guard. Name the keys it cannot run. A LinkedIn data tool counts once its server is connected; whether it returns posts, comments and reactions shows in the first sweep |
 | `account-research` | gtm-outbound, gtm-guard, and Apollo, Prospeo or LeadMagic |
 | `outbound-sequence` | gtm-outbound |
 | `post-draft` | the Board only |
