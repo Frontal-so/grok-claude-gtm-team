@@ -23,8 +23,8 @@ Two columns say how far each tool has been checked. **Tested** is `live` when th
 | Tool | What for | Routes | Needed? | Tested | gtm-guard |
 |---|---|---|---|---|---|
 | Google Sheets | The GTM Board: read the jobs, write the results (`.claude/README.md`, step 3) | every route | Yes | live, 2026-12-04 | not watched (the Board is meant to be written) |
-| Gmail | Read replies. Answers wait on the Board as drafts | inbox-triage, call-prep | Yes, for replies and calls | practice board; connected 2026-12-04, no Gmail tool called yet | extra_servers: sends, replies, forwards and deletes are refused, creating or changing a draft asks; labelling mail and taking it out of spam or trash pass it |
-| Google Calendar | Read the day's meetings | call-prep | Yes, for calls | practice board; connected 2026-12-04, no Calendar tool called yet | extra_servers: deleting an event is refused, creating or changing one asks; answering an invite passes it |
+| Gmail | Read replies. Answers wait on the Board as drafts | inbox-triage, call-prep | Yes, for replies and calls | practice board; connected 2026-12-04, no Gmail tool called yet | extra_servers: sends, replies, forwards and deletes are refused, every other change asks (gtm-guard 2.0.1) |
+| Google Calendar | Read the day's meetings | call-prep | Yes, for calls | practice board; connected 2026-12-04, no Calendar tool called yet | extra_servers: deleting an event or answering an invite is refused, creating or changing one asks (gtm-guard 2.0.1) |
 | HubSpot or Attio | CRM: read deals, propose updates | pipeline-review, call-prep | Recommended | not yet | built in |
 | Apollo | Company and people search, job changes | account-research, signal-sweep | Recommended | practice board | built in |
 | Prospeo or LeadMagic | Find and verify work emails | account-research | Recommended | practice board | Prospeo built in; LeadMagic not watched |
