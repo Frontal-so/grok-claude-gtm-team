@@ -146,9 +146,11 @@ We have not timed a full live setup yet. Plan an afternoon.
 
 Tested, on the practice board in Claude Code: the confirm list, every left-out and refused job, the chained research and sequence jobs, reply triage, post drafts, call prep and follow-ups, corrections that apply and one that is refused, the kill switch, and receipts that name the skill that really ran. Before release we also checked by script that the bots' instructions, the Board's columns and Claude Code's routes agree with each other. [`examples/practice-run/`](examples/practice-run/) holds one full practice run, so you can see the result before you run it.
 
+Tested live on 4 December 2026, on a copy of the Board: Claude Code read, wrote and added rows through Google's Sheets connector, and `check my GTM setup` found the 9 tabs it checks, every column matching, and wrote its result to Start here: 5 of 9 routes ready, the other 4 off because their tools were not connected. gtm-guard was run on the name of every real Gmail and Calendar tool, without calling any of them: sends, replies, forwards and deletes are refused; creating or changing a draft or an event asks. One Operator bot installed itself from this repo and left its two routines paused, as it should with a blank Playbook and no Board connected; a one-time routine ran the Monday `git pull`.
+
 Not tested yet:
-- **Live connectors.** Google Sheets, Gmail and Calendar have not been run end to end against this repo.
-- **The bots in a live room.** The six bots' instructions were checked by reading them, not by running them for days.
+- **Gmail and Calendar inside a route.** Both were connected and their tool names run through gtm-guard, but no Gmail or Calendar tool was called: inbox-triage and call-prep have not run on a live inbox or calendar.
+- **The bots in a live room.** One bot was installed live. The six have not run together yet, and no bot has had its own Google Sheets connector.
 
 ## Optional extras
 

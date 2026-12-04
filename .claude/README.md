@@ -33,7 +33,7 @@ claude plugin install gtm-outbound@frontal-gtm --scope project
 
 The first line is only needed if Claude Code did not add the marketplace in step 1; running it again does no harm.
 
-- **gtm-guard** makes Claude stop before any call that looks like sending, launching a sequence, spending enrichment credits, changing CRM records or deleting data. `block-sends` refuses sends and deletes outright and asks before the rest. `extra_servers=gmail,calendar` adds Gmail and Google Calendar to the tools it watches: its built-in list covers sales tools, not your inbox, and Claude's Gmail connector can send mail. It is a safety net that reads tool names, not a guarantee ([gtm-guard README](https://github.com/Frontal-so/go-to-market-orchestrator/blob/main/plugins/gtm-guard/README.md)).
+- **gtm-guard** makes Claude stop before any call that looks like sending, launching a sequence, spending enrichment credits, changing CRM records or deleting data. `block-sends` refuses sends and deletes outright and asks before the rest. `extra_servers=gmail,calendar` adds Gmail and Google Calendar to the tools it watches: its built-in list covers sales tools, not your inbox, and Claude's Gmail connector can send mail. A few Gmail and Calendar writes still pass it, such as labelling mail and answering an invite (`SECURITY.md`, What has been tested). It is a safety net that reads tool names, not a guarantee ([gtm-guard README](https://github.com/Frontal-so/go-to-market-orchestrator/blob/main/plugins/gtm-guard/README.md)).
 - **gtm-outbound** brings the skills the routes run: lead enrichment, personalization, reply triage, meeting prep and pipeline review ([go-to-market-orchestrator](https://github.com/Frontal-so/go-to-market-orchestrator), MIT).
 
 Never start Claude Code with `--dangerously-skip-permissions` for this repo. The guard's "ask" needs you there to answer.
@@ -50,7 +50,7 @@ The route we document is Google's own Google Sheets MCP server, added to Claude 
 
 Google made this server generally available on 24 November 2026 and says it can take up to 10 days to reach every account ([Sheets API release notes](https://developers.google.com/workspace/sheets/release-notes)). On a Google Workspace account, your admin may need to allow it.
 
-We have not yet tested this route end to end. If a step on Google's page differs from this one, Google's page wins. Any other Sheets connector works too, as long as it can read a range, write a range and add rows: step 5 tells you whether yours can.
+We tested this connector on 4 December 2026, on a copy of the Board: it read a range, wrote a range, added rows and ran `check my GTM setup`. Its write tools (`update_values`, `append_values`) have no plain-text option: in our test `=1+1` came back as `2` (a live formula) and `2026-12-04T10:45` as `2026-12-04 10:45`. That is why the rules have Claude Code put an apostrophe before any value that begins with `=`, `+`, `-` or `@` (`bots/SETUP.md`, Rules). If a step on Google's page differs from this one, Google's page wins. Any other Sheets connector works too, as long as it can read a range, write a range and add rows: step 5 tells you whether yours can.
 
 ## 4. Connect your private tools
 

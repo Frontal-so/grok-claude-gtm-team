@@ -74,7 +74,7 @@ Routes off (<n>): signal-sweep (no data tool), call-prep (no Google Calendar), a
 Fix first: <the single most useful fix, or "nothing">
 ```
 
-Then, in plain words for the human, one line per fix, with the step in `.claude/README.md` that explains it.
+Then, in plain words for the human, one line per fix, with the step in `.claude/README.md` that explains it: step 2 for the plugins, step 3 for the Board, step 4 for Gmail, Calendar, the CRM and data tools.
 
 ## Rules
 

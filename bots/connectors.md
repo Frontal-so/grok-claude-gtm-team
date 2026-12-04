@@ -18,13 +18,13 @@ Web search is built into Grok too. The Playbook is a file in your repo, which th
 
 Connect these in Claude Code, on your own computer. `.claude/README.md` shows how.
 
-Two columns say how far each tool has been checked. **Tested** is `practice board` when the route ran end to end on the practice board's stand-in for that tool (`examples/practice-board/`), and `not yet` when no run has used it. None has been tested on a live account yet. **gtm-guard** says whether Frontal's guard watches the tool's calls: `built in`, `extra_servers` (watched once you add the name you gave its server, as `.claude/README.md` does for Gmail and Calendar), or `not watched` (add its server name to `extra_servers` and the guard asks before calls that look like enriching, revealing or verifying contact data; plain searches still pass, and the route's cap limits them).
+Two columns say how far each tool has been checked. **Tested** is `live` when the tool ran on a real account against a copy of the Board, `practice board` when the route ran end to end on the practice board's stand-in for that tool (`examples/practice-board/`), and `not yet` when no run has used it. **gtm-guard** says whether Frontal's guard watches the tool's calls: `built in`, `extra_servers` (watched once you add the name you gave its server, as `.claude/README.md` does for Gmail and Calendar), or `not watched` (add its server name to `extra_servers` and the guard asks before calls that look like enriching, revealing or verifying contact data; plain searches still pass, and the route's cap limits them).
 
 | Tool | What for | Routes | Needed? | Tested | gtm-guard |
 |---|---|---|---|---|---|
-| Google Sheets | The GTM Board: read the jobs, write the results (`.claude/README.md`, step 3) | every route | Yes | not yet | not watched (the Board is meant to be written) |
-| Gmail | Read replies. Answers wait on the Board as drafts | inbox-triage, call-prep | Yes, for replies and calls | practice board | extra_servers: a send is refused |
-| Google Calendar | Read the day's meetings | call-prep | Yes, for calls | practice board | extra_servers |
+| Google Sheets | The GTM Board: read the jobs, write the results (`.claude/README.md`, step 3) | every route | Yes | live, 2026-12-04 | not watched (the Board is meant to be written) |
+| Gmail | Read replies. Answers wait on the Board as drafts | inbox-triage, call-prep | Yes, for replies and calls | practice board; connected 2026-12-04, no Gmail tool called yet | extra_servers: sends, replies, forwards and deletes are refused, creating or changing a draft asks; labelling mail and taking it out of spam or trash pass it |
+| Google Calendar | Read the day's meetings | call-prep | Yes, for calls | practice board; connected 2026-12-04, no Calendar tool called yet | extra_servers: deleting an event is refused, creating or changing one asks; answering an invite passes it |
 | HubSpot or Attio | CRM: read deals, propose updates | pipeline-review, call-prep | Recommended | not yet | built in |
 | Apollo | Company and people search, job changes | account-research, signal-sweep | Recommended | practice board | built in |
 | Prospeo or LeadMagic | Find and verify work emails | account-research | Recommended | practice board | Prospeo built in; LeadMagic not watched |
