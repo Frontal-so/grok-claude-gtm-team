@@ -1,0 +1,4 @@
+event_id,date,start,end,title,guests,notes
+practice-cal-1,{YESTERDAY},10:00,10:30,Acme Ledger and Tailwind Traders,wei.zhang@tailwind-traders.example; priya.shah@acme-ledger.example,"Wei runs AP for 4 entities. Approvals sit in email, 6 to 9 days per invoice. Paid one invoice twice in October. Wants to see multi-entity approval routing. Asked for a short follow-up with two times next week."
+practice-cal-2,{YESTERDAY},14:00,14:30,Acme Ledger and Woodgrove Supply,olu.adebayo@woodgrove-supply.example; priya.shah@acme-ledger.example,
+practice-cal-3,{TODAY},15:00,15:45,Acme Ledger and Litware: discovery,ines.duarte@litware-distribution.example; priya.shah@acme-ledger.example,

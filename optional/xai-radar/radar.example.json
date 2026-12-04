@@ -1,0 +1,50 @@
+{
+  "company": "Acme Ledger (fictional example)",
+  "offer": "Acme Ledger automates accounts payable for mid-market finance teams: invoices in, approvals routed, payments out, with no spreadsheets.",
+  "proof": [],
+  "voice": "plain, direct, helpful first, sounds like a finance operator, not a marketer",
+  "category": [
+    "AP automation",
+    "accounts payable software",
+    "invoice approval tool",
+    "Bill.com alternative"
+  ],
+  "problems": [
+    "month-end close takes forever",
+    "chasing invoice approvals over email",
+    "paying the same invoice twice",
+    "AP team drowning in PDFs"
+  ],
+  "competitors": [
+    "Bill.com",
+    "Tipalti",
+    "Stampli"
+  ],
+  "icp": {
+    "titles": [
+      "cfo",
+      "vp finance",
+      "controller",
+      "head of finance operations"
+    ],
+    "exclude_terms": [
+      "we're hiring",
+      "job opening",
+      "apply now"
+    ],
+    "locations": []
+  },
+  "exclude_handles": [
+    "acmeledger_example"
+  ],
+  "intents": [
+    "ask",
+    "switch",
+    "pain"
+  ],
+  "lookback_hours": 24,
+  "max_leads": 8,
+  "min_score": 45,
+  "model": "grok-4.3",
+  "draft_model": "grok-4.3"
+}

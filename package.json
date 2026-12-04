@@ -1,0 +1,22 @@
+{
+  "name": "grok-claude-gtm-team",
+  "version": "0.1.0",
+  "description": "Experimental. Six Grok bots run the GTM day and bring one approval list; Claude Code runs the approved jobs with Frontal's open Claude skills. Drafts only: a human sends.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "gtm": "bin/gtm.js"
+  },
+  "scripts": {
+    "board": "node bin/gtm.js board",
+    "check": "node bin/gtm.js check",
+    "xai-setup": "node optional/xai-radar/bin/xai.js setup",
+    "xai-radar": "node optional/xai-radar/bin/radar.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "fflate": "^0.8.3"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "frontal-gtm": {
+      "source": {
+        "source": "github",
+        "repo": "Frontal-so/go-to-market-orchestrator"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "gtm-guard@frontal-gtm": true,
+    "gtm-outbound@frontal-gtm": true
+  }
+}

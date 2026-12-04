@@ -1,0 +1,12 @@
+node_modules/
+out/
+.radar/
+.env*
+!.env.example
+
+# Prospect data written by Claude Code and the gtm-outbound skills. Never commit it.
+/data/
+/output/
+/input/
+/content/
+/results/

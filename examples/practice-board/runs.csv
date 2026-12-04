@@ -1,0 +1,2 @@
+id,bot,timestamp,source_link,job_id,route,skill,started_by,finished_at,minutes,status,checks,output_ids,result_link,cost,error
+RUN-{DAYS_AGO_2#}-01,Claude Code,{DAYS_AGO_2}T09:02:00+01:00,,JOB-{DAYS_AGO_2#}-01,post-draft,post-draft,Priya Shah,,,running,,,,,

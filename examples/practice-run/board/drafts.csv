@@ -1,0 +1,56 @@
+id,bot,timestamp,source_link,channel,step,contact_id,signal_id,recipient,subject,body,grade,status,decided_at,decision_note
+DRF-20261130-01,Claude Code,2026-11-30T10:02:00+01:00,https://litware-distribution.example/news/new-cfo,email,1,CON-20261130-01,SIG-20261130-01,ines.duarte@litware-distribution.example,Approvals in your first quarter,"Ines, a new CFO usually inherits the approval chain before choosing it. If invoice approvals at Litware still run through email, I can send the two-page checklist our customers use in month one. Want it?",high,sent_by_human,,
+DRF-20261130-02,Claude Code,2026-11-30T10:03:00+01:00,https://initech.example/team,email,1,CON-20261130-02,SIG-20261130-02,dana.ruiz@initech.example,Initech,"Dana, congratulations on the Controller seat at Initech. When you are settled, would it help to compare how approvals run there with what you set up before?",high,sent_by_human,,
+DRF-20261130-03,Claude Code,2026-11-30T10:04:00+01:00,https://umbrella-logistics.example/leadership,email,1,CON-20261130-03,SIG-20261130-03,sam.okafor@umbrella-logistics.example,Umbrella Logistics,"Sam, congratulations on the VP Finance role. If month-end at Umbrella still waits on invoice approvals, I can share how other logistics teams shortened it. Worth a look?",high,sent_by_human,,
+DRF-20261203-01,Claude Code,2026-12-03T23:03:37+01:00,https://contoso-wholesale.example/news/controller,email,1,CON-20261202-01,SIG-20261202-01,lena.marsh@contoso-wholesale.example,The approval chain you inherit,"Lena, a new Controller at Contoso Wholesale inherits the invoice approval chain before getting to choose it. If approvals there still move through email, I can send the short checklist finance teams use in their first 90 days to map who approves what. Want it?",high,needs approval,,
+DRF-20261203-02,Claude Code,2026-12-03T23:03:37+01:00,https://contoso-wholesale.example/news/controller,linkedin,li-1,CON-20261202-01,SIG-20261202-01,https://linkedin.example/in/lena-marsh-example,,"Lena, I work on invoice approvals for wholesale finance teams and saw the Controller news at Contoso Wholesale. Happy to connect.",high,needs approval,,
+DRF-20261203-03,Claude Code,2026-12-03T23:03:37+01:00,https://contoso-wholesale.example/news/controller,email,2,CON-20261202-01,SIG-20261202-01,lena.marsh@contoso-wholesale.example,Re: The approval chain you inherit,"Lena, one data point: at Globex, invoice approval now takes under 2 days (case study). If invoices at Contoso wait longer than that, the checklist shows where they sit. Should I send it?",high,needs approval,,
+DRF-20261203-04,Claude Code,2026-12-03T23:03:37+01:00,https://contoso-wholesale.example/news/controller,email,3,CON-20261202-01,SIG-20261202-01,lena.marsh@contoso-wholesale.example,Invoices waiting at month-end,"Lena, a question rather than a pitch: how many invoices at Contoso wait more than a week for approval? When it is more than a handful, month-end close usually waits with them. If you have the number, I can say whether routing would change it.",high,needs approval,,
+DRF-20261203-05,Claude Code,2026-12-03T23:03:37+01:00,https://contoso-wholesale.example/news/controller,linkedin,li-2,CON-20261202-01,SIG-20261202-01,https://linkedin.example/in/lena-marsh-example,,"Thanks for connecting, Lena. If the approval chain at Contoso is on your 90-day list, I have a short checklist for mapping who approves what. Want me to send it here?",high,needs approval,,
+DRF-20261203-06,Claude Code,2026-12-03T23:03:37+01:00,https://contoso-wholesale.example/news/controller,email,4,CON-20261202-01,SIG-20261202-01,lena.marsh@contoso-wholesale.example,Re: The approval chain you inherit,"Lena, I will stop here. If invoice approvals come up in your first-quarter review, reply with a yes and I will send the checklist. And no chasing during close week.",high,needs approval,,
+DRF-20261203-07,Claude Code,2026-12-03T23:03:37+01:00,https://northwind-freight.example/careers,email,1,CON-20261203-01,SIG-20261203-02,marta.kowalski@northwind-freight.example,Three AP clerk roles,"Marta, Northwind lists three open Accounts Payable Clerk roles right after the Series B. When AP hires come in threes, invoice volume has usually outgrown the approval process first. If approvals still run through email, I can send a short note on routing them before the new clerks start. Useful?",high,needs approval,,
+DRF-20261203-08,Claude Code,2026-12-03T23:03:37+01:00,https://northwind-freight.example/careers,linkedin,li-1,CON-20261203-01,SIG-20261203-02,https://linkedin.example/in/marta-kowalski-example,,"Marta, saw the three AP clerk roles at Northwind Freight after the Series B. I work on invoice approvals for logistics finance teams. Happy to connect.",high,needs approval,,
+DRF-20261203-09,Claude Code,2026-12-03T23:03:37+01:00,https://northwind-freight.example/careers,email,2,CON-20261203-01,SIG-20261203-02,marta.kowalski@northwind-freight.example,Re: Three AP clerk roles,"Marta, one data point: at Globex, invoice approval now takes under 2 days (case study). Worth comparing with how long invoices wait for approval at Northwind today?",high,needs approval,,
+DRF-20261203-10,Claude Code,2026-12-03T23:03:37+01:00,https://northwind-freight.example/careers,email,3,CON-20261203-01,SIG-20261203-02,marta.kowalski@northwind-freight.example,Before the new AP clerks start,"Marta, a question: how many invoices at Northwind wait more than a week for approval? New clerks speed up entry, but approvals that wait in email stay slow. If you know the number, I can say whether routing would change it.",high,needs approval,,
+DRF-20261203-11,Claude Code,2026-12-03T23:03:37+01:00,https://northwind-freight.example/careers,linkedin,li-2,CON-20261203-01,SIG-20261203-02,https://linkedin.example/in/marta-kowalski-example,,"Thanks for connecting, Marta. If the AP hiring is about invoice volume, I can send a short note on how approval routing works. 140 finance teams use Acme Ledger for it. Want it?",high,needs approval,,
+DRF-20261203-12,Claude Code,2026-12-03T23:03:37+01:00,https://northwind-freight.example/careers,email,4,CON-20261203-01,SIG-20261203-02,marta.kowalski@northwind-freight.example,Re: Three AP clerk roles,"Marta, last note from me. If approvals become a project after the Series B, reply and I will send the routing note. No chasing during close week.",high,needs approval,,
+DRF-20261203-13,Claude Code,2026-12-03T23:04:08+01:00,https://x.example/example_controller/status/2,post,LinkedIn,,,,Stopping duplicate invoice payments,"Paying the same invoice twice is rarely a fraud problem. It is a routing problem.
+
+It happens when one invoice reaches two people and each thinks they are the only approver. Both say yes. Both payments go out. Nobody was careless. The process just never told them about each other.
+
+Here is how to close that gap before the next month-end:
+
+1. Give every invoice one home. One queue, not whichever inbox the vendor emailed.
+2. Assign one approver per invoice, by rule. Cost center or amount, decided before the invoice arrives.
+3. Check for duplicates at entry, not at payment. Same vendor, same amount, same invoice number: stop it there.
+4. Make approval visible. If a second person opens an invoice, they should see it is already approved.
+5. Pay only from the approved list. Nothing leaves the bank that is not on it.
+6. Look back once. Pull last quarter's vendor payments and look for pairs with the same amount a few days apart.
+
+The pattern to watch: it gets worse when the team grows, because every new approver is one more inbox an invoice can land in.
+
+None of this needs new software on day one. It needs one rule about where an invoice lives and one rule about who says yes.
+
+Where in your process can one invoice still reach two people?",9/10,needs approval,,
+DRF-20261203-14,Claude Code,2026-12-03T23:04:08+01:00,https://x.example/example_apclerk/status/3,post,LinkedIn,,,,Month-end close stuck on email approvals,"Month-end close rarely waits on the numbers. It waits on people.
+
+An invoice that needs three approvals over email is three chances to sit in an inbox while someone is away. The ledger is ready. The approver is not.
+
+So the fix is not working later in close week. It is deciding before the month ends:
+who approves what,
+who covers when they are out,
+and where a stuck approval shows up before it is late.
+
+Approvals that live in email are invisible until they are overdue. Put them where the whole team can see them.
+
+How many approvals are you still chasing this month-end?",9/10,needs approval,,
+DRF-20261203-15,Claude Code,2026-12-03T23:05:12+01:00,practice-cal-1,email,follow-up,,,wei.zhang@tailwind-traders.example,Next steps: Tailwind Traders and Acme Ledger,"Wei, thanks for walking us through how AP runs across your 4 entities.
+
+What we heard:
+- Approvals sit in email.
+- An invoice takes 6 to 9 days to get approved.
+- One invoice was paid twice in October.
+
+Next step: a short look at multi-entity approval routing, as you asked. Would either of these times work next week? [human: the two times you offer next week]
+
+One question: besides you, who else would weigh in on changing how approvals are routed?",medium: 1 gap for you,needs approval,,

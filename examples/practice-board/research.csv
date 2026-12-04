@@ -1,0 +1,5 @@
+record,company_name,company_domain,industry,headcount,location,funding,tech_stack,name,title,seniority,linkedin,email,email_result,source_url
+company,Northwind Freight,northwind-freight.example,Logistics,640,Rotterdam,"Series B, announced on the company news page",NetSuite (named in the AP clerk job posts),,,,,,,https://northwind-freight.example/about
+person,Northwind Freight,northwind-freight.example,,,,,,Marta Kowalski,Controller,director,https://linkedin.example/in/marta-kowalski-example,marta.kowalski@northwind-freight.example,valid,https://northwind-freight.example/team
+person,Northwind Freight,northwind-freight.example,,,,,,Hugo Lind,CFO,c_suite,https://linkedin.example/in/hugo-lind-example,hugo.lind@northwind-freight.example,accept_all,https://northwind-freight.example/team
+person,Northwind Freight,northwind-freight.example,,,,,,Ava Brooks,Accounts Payable Lead,manager,,,not_found,https://northwind-freight.example/team
