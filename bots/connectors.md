@@ -9,10 +9,12 @@ Every bot and every route works without its optional tools: it says which step i
 | Tool | What for | Bots | Needed? |
 |---|---|---|---|
 | X (built into Grok) | Buyers asking on X, trends, founder voice | Market Scout, Content Desk, Operator | Yes |
-| Google Sheets | The GTM Board | All six | Yes |
+| Google Sheets, through Grok Bot's Google Drive plugin | The GTM Board | All six | Yes |
 | Slack | The morning brief and alerts, outside the room | Operator, RevOps Scorekeeper | Optional |
 
 Web search is built into Grok too. The Playbook is a file in your repo, which the bots read from their copy.
+
+**The Board connection, tested live on 4 December 2026.** One bot added a row to the Board's Claude Jobs tab through the Google Drive plugin from Grok Bot's plugin catalog (`sheets_read_range`, then `sheets_append_values`), and every value was stored as text. Grok's own **Settings, then Connect Apps, then Google Drive** gave the same bot five file tools and none that writes a cell, so it is not the way to the Board. The plugin asks for full Drive access and brings Docs, Slides, share and delete tools along with the Sheets ones; Google lists that access as given to grok.com and cursor.com. Sign it in with a Google account that holds nothing but the Board (`SETUP-GUIDE.md`, step 7), so those tools cannot reach any of your files except the Board you shared with it.
 
 ## Claude Code: everything private
 

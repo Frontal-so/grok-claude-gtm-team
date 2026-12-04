@@ -38,13 +38,14 @@ TEAM SETUP
 Tell the human:
 1. Download `board/GTM-Board.xlsx` from the repo.
 2. Upload it to Google Drive and open it with Google Sheets (File, then Save as Google Sheets).
-3. Share it as Editor with the Google account the bots use, and with the account Claude Code will use for Google Sheets.
+3. Share it as Editor with the bots' own Google account (one that holds nothing but the Board), and with the account Claude Code will use for Google Sheets.
 4. Send me the link.
 
 Then:
+- If you have no `sheets_read_range` tool, Google Sheets is not connected. Ask: `Shall I install the Google Drive plugin from the plugin catalog?` On a yes, install it and bring up its connect card, and tell the human to sign in with the bots' Google account. Never Grok's Settings, Connect Apps, Google Drive: in our test it gave the bot no tool that writes a cell. Wait until you have `sheets_read_range` and `sheets_append_values`.
 - Open the sheet. Check that all 9 tabs exist (Signals, Accounts, Contacts, Drafts, Replies, Claude Jobs, Runs, Scoreboard, Corrections) and that their headers match `bots/SETUP.md` exactly.
 - Ask the human to paste the link under `## GTM Board` in `PLAYBOOK.md`, commit and push. Then pull and check the link is there. The other bots find the Board through it.
-- Done when you can read every tab header. If Sheets is not connected, say so and wait.
+- Done when you can read every tab header.
 
 ## Steps 3 to 7. One bot at a time
 
@@ -90,11 +91,12 @@ Then:
 Grok bots connect to three things only. Ask every bot in the room to list which of these it is missing:
 
 ```
-MUST: X (built in), Google Sheets (the GTM Board)  -> missing: <list or none>
-OPTIONAL: Slack (for the brief)                    -> missing: <list>
+MUST: X (built in), Google Sheets (the GTM Board: sheets_read_range and sheets_append_values)  -> missing: <list or none>
+OPTIONAL: Slack (for the brief)                                                               -> missing: <list>
 ```
 
 - Done when nothing under MUST is missing.
+- A bot missing Google Sheets: in its own chat, the human says `Install the Google Drive plugin from the plugin catalog and bring up its connect card`, then signs in with the bots' Google account.
 - If a bot says it has the inbox, calendar, CRM, a sending tool or a data tool connected, ask the human to disconnect it from Grok. Those connect to Claude Code (step 10), never to the bots: Market Scout reads strangers' posts all day, and nothing that reads untrusted text should hold the inbox or the CRM.
 - Remind the human: keys go into connector settings, never into chat or the repo.
 

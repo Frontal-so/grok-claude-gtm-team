@@ -142,7 +142,7 @@ When something looks wrong (a bot writes what it should not, a draft goes somewh
 
 ## 3. Connect your tools
 
-Grok bots connect to three things only: **X** (built into Grok), **Google Sheets** (the GTM Board) and **Slack** (optional, for the brief). Your inbox, calendar, CRM, sending tools and data tools connect to Claude Code, not to Grok: Market Scout reads strangers' posts all day, and whatever reads untrusted text should not also hold your inbox and your CRM. See `connectors.md`.
+Grok bots connect to three things only: **X** (built into Grok), **Google Sheets** (the GTM Board, through Grok Bot's Google Drive plugin, signed in with the bots' own Google account) and **Slack** (optional, for the brief). Your inbox, calendar, CRM, sending tools and data tools connect to Claude Code, not to Grok: Market Scout reads strangers' posts all day, and whatever reads untrusted text should not also hold your inbox and your CRM. See `connectors.md`.
 
 ## 4. Create the six bots
 

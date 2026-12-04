@@ -42,7 +42,7 @@ This guide takes you from nothing to six Grok bots and Claude Code working your 
 | **Grok Bot** | Included with Premium, Super and Ultra on The X Subscription. Plus and Free do not include it ([xAI docs](https://docs.grok.com/x-subscription/grok-bot), read 3 December 2026). Older plans linked through Cursor have their own rules: see the [Grok Bot FAQ](https://docs.grok.com/grok-bot/faq). |
 | **Claude Code** | Installed and signed in with a paid Claude plan (Pro, Max, Team or Enterprise). Sign in with your claude.ai account, not an API key, so the connectors you add on claude.ai load in Claude Code. [`.claude/README.md`](.claude/README.md), step 0. |
 | A **GitHub** account | Free. Your copy of the repo lives there, and your bots clone it. |
-| A **Google** account | For the GTM Board sheet. Gmail and Calendar connect to Claude Code, not to the bots. |
+| Two **Google** accounts | Yours, which owns the GTM Board sheet, and a new one for the bots that holds nothing but the Board (step 7 says why). Gmail and Calendar connect to Claude Code, not to the bots. |
 | Your **website** and your **X handle** | The Operator drafts your Playbook from them. |
 
 **No API key is needed for the bots.** X search and the AI come with your Grok plan. You never need an X API key.
@@ -118,7 +118,7 @@ The GTM Board is the Google Sheet where the bots and Claude Code pass work to ea
 
 1. Download **`board/GTM-Board.xlsx`** from your repo.
 2. Upload it to **Google Drive**, open it, and choose **File, then Save as Google Sheets**.
-3. **Share** it as Editor with the Google account your bots use, and with the Google account Claude Code will use for Google Sheets.
+3. **Share** it as Editor with the bots' Google account (step 7), and with the Google account Claude Code will use for Google Sheets.
 4. Paste its link under `## GTM Board` in `PLAYBOOK.md`, commit and push. Tell the Operator `pushed`.
 
 It already has the 9 tabs (Signals, Accounts, Contacts, Drafts, Replies, Claude Jobs, Runs, Scoreboard, Corrections) with the right columns, and a **Start here** tab. Don't rename tabs or columns, because the bots and Claude Code read them by name. Don't add sample rows: an empty tab is correct on day one.
@@ -162,8 +162,12 @@ The bots connect to three things only:
 | Priority | Tool | Why |
 |---|---|---|
 | **Must** | X (built into Grok) | Market Scout and Content Desk read it |
-| **Must** | Google Sheets | The GTM Board |
+| **Must** | Google Sheets, through Grok Bot's Google Drive plugin | The GTM Board |
 | **Optional** | Slack | The 8:00 brief in Slack too |
+
+**How the bots get the Board.** In a bot's chat, say `Install the Google Drive plugin from the plugin catalog and bring up its connect card.` Click **Connect** on the card and sign in with the bots' Google account. Then ask each bot whether it has the tools `sheets_read_range` and `sheets_append_values`; a bot without them gets the same message in its own chat. Use the plugin, not Grok's **Settings, then Connect Apps, then Google Drive**: in our test (4 December 2026) that connector gave the bot five file tools, and none of them could write a cell.
+
+**Why the bots get their own Google account.** The plugin asks for full access to the Google Drive of the account you sign in with, and it comes with tools to share and delete files. Market Scout reads strangers' posts all day. Signed in with an account that holds nothing but the Board, a misled bot cannot reach any of your files except the Board you shared with it, and taking that account off the Board's sharing cuts the bots off from it ([bots/SETUP.md](bots/SETUP.md), Stop everything).
 
 Your inbox, calendar, CRM, sending tools and data tools connect to Claude Code (step 8), never to a bot. Market Scout reads strangers' posts all day, and nothing that reads untrusted text should also hold your inbox or your CRM. If a bot says it has one of them connected, disconnect it from Grok. Details: [bots/connectors.md](bots/connectors.md).
 

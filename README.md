@@ -131,7 +131,7 @@ Three things hold the team together:
 |---|---|
 | **Grok Bot** | Included with Premium, Super and Ultra on The X Subscription, not with Plus or Free ([xAI docs](https://docs.grok.com/x-subscription/grok-bot); legacy plans: [FAQ](https://docs.grok.com/grok-bot/faq)). Every bot draws on your plan's weekly usage, so each routine has a budget. |
 | **Claude Code** | Signed in with a paid Claude plan (Pro, Max, Team or Enterprise), for the Google Sheets connector. [`.claude/README.md`](.claude/README.md) has the setup. |
-| **Google and GitHub** | A Google account for the Board, a GitHub account for your copy of the repo. |
+| **Google and GitHub** | Your Google account for the Board, a second Google account for the bots that holds nothing but the Board ([`SETUP-GUIDE.md`](SETUP-GUIDE.md), step 7), and a GitHub account for your copy of the repo. |
 | **Your tools, on the Claude side** | Gmail and Google Calendar, a CRM, Apollo, Prospeo or LeadMagic, and any data tools you use. Connect only what you need: a route whose tools are missing stays off, and the bots stop proposing it. See [`bots/connectors.md`](bots/connectors.md). |
 
 No X API key and no xAI key are needed for the team.
@@ -146,11 +146,11 @@ We have not timed a full live setup yet. Plan an afternoon.
 
 Tested, on the practice board in Claude Code: the confirm list, every left-out and refused job, the chained research and sequence jobs, reply triage, post drafts, call prep and follow-ups, corrections that apply and one that is refused, the kill switch, and receipts that name the skill that really ran. Before release we also checked by script that the bots' instructions, the Board's columns and Claude Code's routes agree with each other. [`examples/practice-run/`](examples/practice-run/) holds one full practice run, so you can see the result before you run it.
 
-Tested live on 4 December 2026, on a copy of the Board: Claude Code read, wrote and added rows through Google's Sheets connector, and `check my GTM setup` found the 9 tabs it checks, every column matching, and wrote its result to Start here: 5 of 9 routes ready, the other 4 off because their tools were not connected. gtm-guard was run on the name of every real Gmail and Calendar tool, without calling any of them: with gtm-guard 2.0.1, sends, replies, forwards, deletes and answers to invites are refused, and every other Gmail and Calendar write asks. One Operator bot installed itself from this repo and left its two routines paused, as it should with a blank Playbook and no Board connected; a one-time routine ran the Monday `git pull`.
+Tested live on 4 December 2026, on a copy of the Board: Claude Code read, wrote and added rows through Google's Sheets connector, and `check my GTM setup` found the 9 tabs it checks, every column matching, and wrote its result to Start here: 5 of 9 routes ready, the other 4 off because their tools were not connected. gtm-guard was run on the name of every real Gmail and Calendar tool, without calling any of them: with gtm-guard 2.0.1, sends, replies, forwards, deletes and answers to invites are refused, and every other Gmail and Calendar write asks. One Operator bot installed itself from this repo and left its two routines paused, as it should with a blank Playbook and no Board connected; a one-time routine ran the Monday `git pull`. One bot added a row to the Board's Claude Jobs tab through Grok Bot's Google Drive plugin, and every value was stored as text.
 
 Not tested yet:
 - **Gmail and Calendar inside a route.** Both were connected and their tool names run through gtm-guard, but no Gmail or Calendar tool was called: inbox-triage and call-prep have not run on a live inbox or calendar.
-- **The bots in a live room.** One bot was installed live. The six have not run together yet, and no bot has had its own Google Sheets connector.
+- **The bots in a live room.** One bot was installed live, and one bot wrote one row to the Board. The six have not run together yet, and no routine has run against the Board.
 
 ## Optional extras
 
